@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TUZZIAI - Espaciador de clips</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <main class="panel">
+        <header class="panel__header">
+            <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div><p class="eyebrow">TUZZIAI</p><h1>Espaciador de clips</h1></div>
+        </header>
+        <p class="intro">Distribuye los clips seleccionados sin modificar su duración. El primer bloque permanece en su posición.</p>
+
+        <section class="card" aria-labelledby="mode-title">
+            <h2 id="mode-title">Tipo de separación</h2>
+            <div class="segmented" role="radiogroup" aria-label="Tipo de separación">
+                <label><input type="radio" name="mode" value="fixed" checked><span>Fija</span></label>
+                <label><input type="radio" name="mode" value="random"><span>Aleatoria</span></label>
+            </div>
+            <div id="fixed-fields" class="fields fields--single">
+                <label class="field" for="fixed-frames"><span>Fotogramas entre clips</span><input id="fixed-frames" type="number" min="0" step="1" value="12"></label>
+            </div>
+            <div id="random-fields" class="fields is-hidden">
+                <label class="field" for="min-frames"><span>Mínimo</span><input id="min-frames" type="number" min="0" step="1" value="6"></label>
+                <label class="field" for="max-frames"><span>Máximo</span><input id="max-frames" type="number" min="0" step="1" value="24"></label>
+            </div>
+        </section>
+
+        <section class="card card--compact" aria-labelledby="safety-title">
+            <h2 id="safety-title">Seguridad</h2>
+            <label class="check-row" for="avoid-collisions">
+                <span><strong>Evitar colisiones</strong><small>Cancelar si el resultado se superpone con material no seleccionado.</small></span>
+                <input id="avoid-collisions" type="checkbox" checked><span class="switch" aria-hidden="true"></span>
+            </label>
+        </section>
+
+        <button id="distribute-button" class="primary-button" type="button"><span>Distribuir clips seleccionados</span><span class="spinner" aria-hidden="true"></span></button>
+        <div id="status" class="status status--idle" role="status" aria-live="polite">Selecciona al menos dos clips o bloques en la secuencia.</div>
+        <p class="hint">Para mover vídeo y audio juntos, selecciónalos ambos en Premiere (normalmente basta con activar Selección vinculada).</p>
+    </main>
+    <script src="./js/main.js"></script>
+</body>
+</html>

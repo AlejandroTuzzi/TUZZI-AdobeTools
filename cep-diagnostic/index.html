@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>TUZZI Speed Curves</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">TUZZI · Premiere Pro</p>
+      <h1>Speed Curves</h1>
+      <p class="intro">
+        Selecciona un clip de video al 100%, configura la curva y aplícala. El
+        resultado se anida automáticamente como un único clip. El audio no se
+        modifica.
+      </p>
+
+      <section class="tool-card">
+        <h2>Curva</h2>
+        <div class="preset-grid">
+          <label class="preset-option">
+            <input type="radio" name="curvePreset" value="100-50" checked />
+            <span>100 → 50</span>
+          </label>
+          <label class="preset-option">
+            <input type="radio" name="curvePreset" value="50-100" />
+            <span>50 → 100</span>
+          </label>
+          <label class="preset-option">
+            <input type="radio" name="curvePreset" value="50-100-50" />
+            <span>50 → 100 → 50</span>
+          </label>
+          <label class="preset-option">
+            <input type="radio" name="curvePreset" value="100-50-100" />
+            <span>100 → 50 → 100</span>
+          </label>
+        </div>
+
+        <div class="duration-grid">
+          <label>
+            <span>Estacionado</span>
+            <input id="holdFrames" type="number" min="1" step="1" value="6" />
+            <small>fotogramas en cada porcentaje</small>
+          </label>
+          <label>
+            <span>Rampa</span>
+            <input id="rampFrames" type="number" min="4" step="1" value="12" />
+            <small>fotogramas por transición</small>
+          </label>
+        </div>
+
+        <button id="applyCurveButton">Aplicar curva y anidar</button>
+        <p class="safety-note">
+          Los clips de video posteriores en la misma pista se desplazarán para
+          dar espacio a los tramos ralentizados.
+        </p>
+      </section>
+
+      <pre id="output">Selecciona un clip y pulsa Aplicar curva y anidar.</pre>
+    </main>
+    <script src="lib/CSInterface.js"></script>
+    <script src="stepped-curve.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>
